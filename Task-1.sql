@@ -44,4 +44,48 @@ Insert into  Employee_Details (EmployeeId,FirstName,LastName,Email,PhoneNumber,H
 	'Business Analyst',
 	'Data Analyst'
 	)
+	drop table Employee_details
+-- 6. Retrieve the FirstName and LastName of employees whose Salary is between 
+-- 30,000 and 50,000 and display the results as Name (for FirstName) and Surname (for 
+-- LastName).
+	select Firstname as Name, LastName as Surname from Employee_details where salary between 30000 and 50000
 
+-- 	7. Retrieve all data from the Employee_Details table where the FirstName starts with 
+-- the letter 'A'. 
+	Select Firstname from Employee_Details where FirstName like 'A%'
+
+-- 8. Delete the rows from the Employee_Details table where the EmployeeID is between 
+-- 1 and 5.
+	Delete from Employee_details where EmployeeID between 1 and 5
+
+-- 9. Change the name of the table and specific column names in the existing database 
+-- structure to enhance clarity. 
+-- 	Instructions: 
+-- 1. Rename the table from Employee_Details to employee_database. 
+-- 2. Rename the columns as follows: 
+-- o Change FirstName to Name. 
+-- o Change LastName to Surname.
+	ALter table Employee_details rename to employee_database
+	Alter table employee_database rename FirstName to Name
+	ALter table employee_database rename Lastname to Surname
+	
+-- 10: Add State Column and Update Data in PostgreSQL 
+-- 1. Enhance the employee_database table by adding a new column for State and           
+-- populating it based on the IsActive status of employees. 
+-- Instructions 
+-- 1. Add a new column named State with the following specifications: 
+-- o Data type: VARCHAR 
+-- o Constraint: NOT NULL 
+-- 2. Update the State column with the following conditions: 
+-- o Set State to 'India' for all employees where IsActive is TRUE. 
+-- o Set State to 'USA' for all employees where IsActive is FALSE.
+
+	Alter table employee_database add column state varchar not null Default 'India'
+	Update employee_database
+	set State ='India'
+	Where IsActive ='True'
+	Update employee_database
+	set State = 'USA'
+	where IsActive = 'False'
+
+	
